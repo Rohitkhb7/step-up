@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-sand: #F9F7F3;
+  --color-forest: #1B241C;
+  --color-sage: #6E8A73;
+  --color-sage-light: #A4BCA9;
+  --color-terracotta: #D48B74;
+  --color-terracotta-dark: #B9705A;
+  --color-mist: #F0EFEA;
+  --color-warm-cream: #FAF9F6;
+  
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom CSS Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::-webkit-scrollbar-track {
+  background: #F0EFEA;
+}
+::-webkit-scrollbar-thumb {
+  background: #6E8A73;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D48B74;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--color-sand);
+  color: var(--color-forest);
+}
+
+/* Premium utility styles */
+.glass-panel {
+  background: rgba(240, 239, 234, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(110, 138, 115, 0.15);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #1B241C 30%, #6E8A73 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
